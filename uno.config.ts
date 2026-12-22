@@ -35,7 +35,7 @@ const typographyConfig: TypographyOptions = {
   cssExtend: {
     // Title
     'h2,h3,h4,h5,h6': {
-      'scroll-margin-top': '4rem'
+      'scroll-margin-top': '4.236rem'
     },
     'h1>a,h2>a,h3>a,h4>a,h5>a,h6>a': {
       'margin-inline-start': '0.75rem',
@@ -120,7 +120,7 @@ const typographyConfig: TypographyOptions = {
       'border-color': border,
       'box-shadow': '0 0 0 1px hsl(var(--card) / 1), 0 3px hsl(var(--card) / 1)'
     },
-    'sup>a': { 'scroll-margin-top': '4rem' }
+    'sup>a': { 'scroll-margin-top': '4.236rem' }
   }
 }
 

@@ -31,7 +31,7 @@ const rehypeSafeGo: Plugin<[Options?], Root> = (options = {}) => {
             node.properties.href = `/safego?url=${encodeURIComponent(href)}`
             // 强制新标签页打开
             node.properties.target = '_blank'
-            node.properties.rel = 'noopener noreferrer'
+            node.properties.rel = ['noopener', 'noreferrer']
           } catch (e) {
             // 解析失败忽略
           }

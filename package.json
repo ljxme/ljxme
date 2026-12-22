@@ -4,7 +4,7 @@
   "version": "4.1.4",
   "scripts": {
     "dev": "astro dev",
-    "dev:check": "astro check --watch & astro dev",
+    "dev:check": "astro check && astro dev",
     "build": "astro-pure check && astro check && astro build",
     "preview": "astro preview",
     "sync": "astro sync",
@@ -14,37 +14,41 @@
     "format": "prettier --write  '**/*.{js,jsx,ts,tsx,md,mdx,astro}'",
     "lint": "eslint --fix 'src/**/*.{js,ts,jsx,tsx,astro}'",
     "yijiansilian": "bun lint && bun sync && bun check && bun format",
-    "clean": "rm -rf .astro .vercel dist",
+    "clean": "node -e \"import('node:fs').then((fs) => ['dist', '.astro', '.vercel'].forEach((d) => fs.rmSync(d, { recursive: true, force: true })))\"",
     "cache:avatars": "tsx preset/scripts/cacheAvatars.ts",
     "gen:summary": "tsx scripts/generate-summary.ts",
     "check:links": "tsx scripts/check-links.ts"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/compiler-rs": "^0.1.8",
-    "@astrojs/rss": "4.0.18",
-    "@astrojs/vercel": "10.0.4",
-    "@waline/client": "^3.15.0",
-    "astro": "6.1.8",
-    "astro-pure": "1.4.6",
-    "katex": "^0.16.45",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/vercel": "10.0.8",
+    "@waline/client": "^3.18.0",
+    "astro": "6.4.8",
+    "astro-pure": "1.4.9",
+    "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.34.5",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@astrojs/markdown-remark": "^6.3.10",
+    "@astrojs/markdown-remark": "7.2.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
-    "@typescript-eslint/parser": "^8.59.0",
-    "dotenv": "^17.2.3",
-    "eslint": "^10.2.1",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@unocss/preset-typography": "^66.14.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^1.7.0",
-    "glob": "^13.0.0",
+    "glob": "^15.0.9",
     "gray-matter": "^4.0.3",
-    "p-limit": "^7.2.0",
-    "prettier": "^3.8.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "tsx": "^4.21.0"
+    "p-limit": "^7.3.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.16",
+    "unocss": "^66.14.0"
   }
 }

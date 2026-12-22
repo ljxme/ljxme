@@ -1,7 +1,7 @@
 /* Theme */
 :root {
   /* Primary */
-  --primary:48 35% 45%;
+  --primary: 48 35% 35%;
   /* Foreground */
   --foreground: 240 10% 3.9%;
   --muted-foreground: 240 3.8% 28.1%;
@@ -37,6 +37,96 @@
 }
 html.dark {
   color-scheme: dark;
+}
+
+/* [Golden-ratio reading scale]
+ * A single 1rem base grows in φ steps. Half steps (φ^0.5 ≈ 1.272) keep
+ * small adjustments close to the existing sizes while staying on the scale.
+ * Readability limits (16px body, 45–75 characters per line, ≥1.5 leading)
+ * remain the floor; the ratio only tunes the visual rhythm above that floor.
+ */
+:root {
+  --phi: 1.618;
+  --golden-0: 1rem;
+  --golden-1: calc(var(--golden-0) * var(--phi)); /* 1.618rem */
+  --golden-2: calc(var(--golden-1) * var(--phi)); /* 2.618rem */
+  --golden-3: calc(var(--golden-2) * var(--phi)); /* 4.236rem */
+  --golden-display: calc(var(--golden-0) * 2.058); /* 1rem × φ^1.5 */
+}
+
+/* Page titles: 16 × φ on phones, 16 × φ^1.5 from the sm breakpoint. */
+#content-header h1 {
+  font-size: var(--golden-1);
+  line-height: 1.272; /* φ^0.5 */
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  #content-header h1 {
+    font-size: var(--golden-display);
+  }
+}
+
+/* Long-form reading: golden leading and paragraph rhythm, limited to blog
+ * article bodies so cards and short-form pages keep their compact spacing. */
+.reading-flow {
+  line-height: var(--phi);
+}
+.reading-flow > p {
+  margin-block: calc(1em * var(--phi));
+}
+
+/* Accessibility helpers do not use the aesthetic scale. */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.786rem;
+  inset-inline-start: 0.786rem;
+  z-index: 100;
+  padding: 0.618rem 1rem;
+  border-radius: 0.5rem;
+  background-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  color: hsl(var(--background));
+  transform: translateY(0);
+}
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 2px;
+}
+
+/* Mobile primary controls meet the 44px touch target without changing
+ * the desktop header's compact proportions. */
+@media (max-width: 639px) {
+  header-component > a[aria-label='Brand'],
+  header-component #toggleDarkMode,
+  header-component #toggleMenu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+  header-component #toggleDarkMode,
+  header-component #toggleMenu {
+    box-sizing: border-box;
+    min-width: 2.75rem;
+    padding: 0;
+  }
+  header-component #headerExpandContent a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  header-component #headerExpandContent a[title='Search'] {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding-inline: 0;
+  }
 }
 
 /* Global */

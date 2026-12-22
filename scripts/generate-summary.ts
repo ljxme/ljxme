@@ -3,7 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
-import { glob } from 'glob'
+import { globSync } from 'glob'
 import matter from 'gray-matter'
 import pLimit from 'p-limit'
 
@@ -349,7 +349,7 @@ async function main() {
   logger.info(`覆盖模式: ${CONFIG.coverAll}`)
 
   const pattern = path.join(CONFIG.contentDir, CONFIG.filePattern).replace(/\\/g, '/')
-  const files = glob.sync(pattern)
+  const files = globSync(pattern)
 
   if (files.length === 0) {
     logger.error(`未找到文章文件: ${pattern}`)

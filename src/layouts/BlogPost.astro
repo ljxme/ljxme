@@ -99,7 +99,9 @@ const diffDays = Math.floor((Date.now() - updatedAt) / 86400000)
     )
   }
 
-  <slot />
+  <div class='reading-flow'>
+    <slot />
+  </div>
 
   <Fragment slot='bottom'>
     {/* Copyright */}

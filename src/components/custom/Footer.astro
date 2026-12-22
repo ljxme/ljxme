@@ -31,8 +31,8 @@ const totalWords = allPosts.reduce((acc: number, post: any) => {
 const siteStart = '2025-10-07T00:00:00'
 ---
 
-<footer class='mx-auto mb-5 mt-16 w-full'>
-  <div class='border-t pt-5'>
+<footer class='mx-auto mb-5 mt-[4.236rem] w-full'>
+  <div class='border-t pt-[1.618rem]'>
     <div class='flex items-center gap-y-3 max-sm:flex-col sm:justify-between sm:gap-y-0'>
       <div
         class='flex flex-col items-center sm:items-start gap-y-2 text-sm text-muted-foreground [&_a]:text-foreground'
@@ -96,36 +96,36 @@ const siteStart = '2025-10-07T00:00:00'
       {/* Site Info */}
       <div class='flex flex-col gap-y-2 items-center sm:items-start'>
         {/* Detail Info */}
-        <div class='flex items-center text-xs md:text-sm text-muted-foreground'>
+        <div class='flex flex-wrap items-center justify-center gap-y-1 text-xs md:text-sm text-muted-foreground'>
           {/* Total Words */}
-          <div class='flex items-center gap-x-1 px-4'>
+          <div class='flex items-center gap-x-1 whitespace-nowrap px-2 sm:px-4'>
             <span>∑ Words</span>
             <span id='total-words' class='font-medium text-foreground' data-raw={totalWords}>
               Loading…
             </span>
           </div>
 
-          <div class='h-3 w-px bg-border'></div>
+          <div class='hidden h-3 w-px bg-border sm:block'></div>
 
           {/* Total Uptime */}
-          <div class='flex items-center gap-x-1 px-4'>
+          <div class='flex items-center gap-x-1 px-2 sm:px-4'>
             <span>∑ Time</span>
             <span id='uptime' class='font-medium text-foreground'> Loading… </span>
           </div>
         </div>
         {/* Vercount Info */}
-        <div class='flex items-center text-xs md:text-sm text-muted-foreground'>
+        <div class='flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs md:text-sm text-muted-foreground'>
           {
             vercountItems.map(({ label, id }, index) => (
               <>
-                <div class='flex items-center gap-x-1 px-4'>
+                <div class='flex items-center gap-x-1 whitespace-nowrap sm:px-4'>
                   <span>{label}</span>
                   <span id={id} class='font-medium text-foreground'>
                     Loading…
                   </span>
                 </div>
 
-                {index < vercountItems.length - 1 && <div class='h-3 w-px bg-border' />}
+                {index < vercountItems.length - 1 && <div class='hidden h-3 w-px bg-border sm:block' />}
               </>
             ))
           }
@@ -185,7 +185,7 @@ const siteStart = '2025-10-07T00:00:00'
       </script>
 
       {/* Social Brands */}
-      <div class='flex items-center gap-x-4'>
+      <div class='footer-socials flex items-center gap-x-4'>
         {
           social.map(({ icon, label, href }) => (
             <a
@@ -201,3 +201,16 @@ const siteStart = '2025-10-07T00:00:00'
     </div>
   </div>
 </footer>
+
+<style>
+  /* Keep standalone icon links comfortable to tap on phones; the desktop row stays compact. */
+  @media (max-width: 639px) {
+    .footer-socials a {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+</style>

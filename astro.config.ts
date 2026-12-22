@@ -1,7 +1,8 @@
+import type { AstroUserConfig } from 'astro'
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
 // import vercel from '@astrojs/vercel'
 import AstroPureIntegration from 'astro-pure'
-import { defineConfig, fontProviders } from 'astro/config'
+import { fontProviders, svgoOptimizer } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 
@@ -24,7 +25,9 @@ import {
 import config from './src/site.config.ts'
 
 // https://astro.build/config
-export default defineConfig({
+// Explicitly type the config so `astro check` can name the local font provider's
+// generic options without emitting TS2883.
+const astroConfig: AstroUserConfig<never, never, [ReturnType<typeof fontProviders.local>]> = {
   // [Basic]
   site: 'https://blog.ljx.icu',
   // Deploy to a sub path
@@ -61,16 +64,69 @@ export default defineConfig({
   // https://docs.astro.build/en/guides/fonts/
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: 'Noto Sans SC',
       cssVariable: '--font-noto-sans-sc',
-      // Default included:
-      // weights: [400],
-      // styles: ["normal", "italics"],
-      // subsets: ["cyrillic-ext", "cyrillic", "greek-ext", "greek", "vietnamese", "latin-ext", "latin"],
-      // fallbacks: ["sans-serif"],
-      styles: ['normal', 'italic'],
-      weights: [400, 500],
+      fallbacks: ['sans-serif'],
+      // Self-hosted subsets: no network fetch during dev/build.
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/noto-sans-sc-400.woff2'],
+            weight: '400',
+            style: 'normal',
+            display: 'swap',
+            unicodeRange: [
+              'U+0000-00FF',
+              'U+0131',
+              'U+0152-0153',
+              'U+02BB-02BC',
+              'U+02C6',
+              'U+02DA',
+              'U+02DC',
+              'U+0304',
+              'U+0308',
+              'U+0329',
+              'U+2000-206F',
+              'U+20AC',
+              'U+2122',
+              'U+2191',
+              'U+2193',
+              'U+2212',
+              'U+2215',
+              'U+FEFF',
+              'U+FFFD'
+            ]
+          },
+          {
+            src: ['./src/assets/fonts/noto-sans-sc-500.woff2'],
+            weight: '500',
+            style: 'normal',
+            display: 'swap',
+            unicodeRange: [
+              'U+0000-00FF',
+              'U+0131',
+              'U+0152-0153',
+              'U+02BB-02BC',
+              'U+02C6',
+              'U+02DA',
+              'U+02DC',
+              'U+0304',
+              'U+0308',
+              'U+0329',
+              'U+2000-206F',
+              'U+20AC',
+              'U+2122',
+              'U+2191',
+              'U+2193',
+              'U+2212',
+              'U+2215',
+              'U+FEFF',
+              'U+FFFD'
+            ]
+          }
+        ]
+      }
     }
   ],
 
@@ -136,7 +192,7 @@ export default defineConfig({
     contentIntellisense: true,
     // Enable SVGO optimization for SVG assets
     // https://docs.astro.build/en/reference/experimental-flags/svg-optimization/
-    svgo: true,
+    svgOptimizer: svgoOptimizer(),
     // Enables pre-rendering your prefetched pages on the client in supported browsers.
     // https://docs.astro.build/en/reference/experimental-flags/client-prerender/
     clientPrerender: true,
@@ -148,4 +204,6 @@ export default defineConfig({
       enabled: true
     }
   }
-})
+}
+
+export default astroConfig
